@@ -1,0 +1,364 @@
+/**
+ * =====================================================
+ * ESTILOS ESPECÍFICOS - PÁGINA DE PAGOS
+ * Super Tienda - Módulo de Checkout
+ * =====================================================
+ */
+
+/* =====================================================
+   ? SECCIÓN DE PAGOS - LAYOUT
+   ===================================================== */
+.pagos-seccion {
+    padding: var(--espaciado-2xl) 0;
+    background-color: var(--color-fondo);
+    min-height: 60vh;
+}
+
+.seccion__titulo {
+    text-align: center;
+    font-size: var(--fuente-2xl);
+    color: var(--color-texto);
+    margin-bottom: var(--espaciado-xl);
+}
+
+.pagos-grid {
+    display: grid;
+    gap: var(--espaciado-xl);
+}
+
+/* // Mobile First: Una columna */
+@media (min-width: 768px) {
+    .pagos-grid {
+        grid-template-columns: 1fr 1.2fr;
+        align-items: start;
+    }
+}
+
+/* =====================================================
+   ? PANEL DE INFORMACIÓN (IZQUIERDO)
+   ===================================================== */
+.pagos-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaciado-lg);
+}
+
+/* -- Métodos de pago -- */
+.metodos-pago {
+    background: var(--color-blanco);
+    border-radius: var(--borde-lg);
+    padding: var(--espaciado-lg);
+    box-shadow: var(--sombra-sm);
+}
+
+.metodos-pago__titulo {
+    font-size: var(--fuente-lg);
+    color: var(--color-texto);
+    margin-bottom: var(--espaciado-md);
+    padding-bottom: var(--espaciado-sm);
+    border-bottom: 2px solid var(--color-primario);
+}
+
+.metodo-item {
+    display: flex;
+    align-items: center;
+    gap: var(--espaciado-sm);
+    padding: var(--espaciado-sm) var(--espaciado-md);
+    margin-bottom: var(--espaciado-xs);
+    border-radius: var(--borde-md);
+    cursor: pointer;
+    transition: var(--transicion-normal);
+}
+
+.metodo-item:hover {
+    background-color: var(--color-primario-claro);
+}
+
+.metodo-item--seleccionado {
+    background-color: var(--color-primario);
+    color: var(--color-blanco);
+}
+
+.metodo-item__icono {
+    font-size: var(--fuente-xl);
+}
+
+.metodo-item__nombre {
+    font-size: var(--fuente-base);
+}
+
+/* -- Resumen del carrito -- */
+.resumen-carrito {
+    background: var(--color-blanco);
+    border-radius: var(--borde-lg);
+    padding: var(--espaciado-lg);
+    box-shadow: var(--sombra-sm);
+}
+
+.resumen-carrito__titulo {
+    font-size: var(--fuente-lg);
+    color: var(--color-texto);
+    margin-bottom: var(--espaciado-md);
+    padding-bottom: var(--espaciado-sm);
+    border-bottom: 2px solid var(--color-secundario);
+}
+
+.resumen-productos {
+    max-height: 15rem;
+    overflow-y: auto;
+    margin-bottom: var(--espaciado-md);
+}
+
+.resumen-vacio {
+    color: var(--color-gris);
+    font-style: italic;
+    text-align: center;
+    padding: var(--espaciado-lg);
+}
+
+.resumen-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--espaciado-sm) 0;
+    border-bottom: 1px solid var(--color-borde);
+}
+
+.resumen-item:last-child {
+    border-bottom: none;
+}
+
+.resumen-item__nombre {
+    font-size: var(--fuente-sm);
+    color: var(--color-texto);
+    flex: 1;
+}
+
+.resumen-item__precio {
+    font-weight: 600;
+    color: var(--color-primario);
+}
+
+.resumen-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: var(--espaciado-md);
+    border-top: 2px solid var(--color-texto);
+    font-size: var(--fuente-lg);
+    font-weight: 700;
+}
+
+.total-precio {
+    color: var(--color-exito);
+    font-size: var(--fuente-xl);
+}
+
+/* =====================================================
+   ? FORMULARIO DE PAGO (DERECHO)
+   ===================================================== */
+.formulario-pago-contenedor {
+    background: var(--color-blanco);
+    border-radius: var(--borde-lg);
+    padding: var(--espaciado-xl);
+    box-shadow: var(--sombra-md);
+}
+
+.formulario-pago__titulo {
+    font-size: var(--fuente-xl);
+    color: var(--color-texto);
+    margin-bottom: var(--espaciado-lg);
+    text-align: center;
+}
+
+.formulario__fila {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--espaciado-md);
+}
+
+/* -- Campos de tarjeta (animación) -- */
+.campos-tarjeta {
+    animation: deslizarAbajo 0.3s ease-out;
+    overflow: hidden;
+    margin-top: var(--espaciado-md);
+    padding-top: var(--espaciado-md);
+    border-top: 1px dashed var(--color-borde);
+}
+
+@keyframes deslizarAbajo {
+    from {
+        opacity: 0;
+        max-height: 0;
+    }
+    to {
+        opacity: 1;
+        max-height: 20rem;
+    }
+}
+
+/* =====================================================
+   ? MODAL DE ÉXITO
+   ===================================================== */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    animation: aparecer 0.3s ease-out;
+}
+
+@keyframes aparecer {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.modal__contenido {
+    background: var(--color-blanco);
+    border-radius: var(--borde-xl);
+    padding: var(--espaciado-2xl);
+    max-width: 28rem;
+    width: 90%;
+    text-align: center;
+    animation: escalar 0.3s ease-out;
+    box-shadow: var(--sombra-xl);
+}
+
+@keyframes escalar {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.modal__icono-exito {
+    width: 5rem;
+    height: 5rem;
+    background: var(--color-exito);
+    color: var(--color-blanco);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--fuente-3xl);
+    margin: 0 auto var(--espaciado-lg);
+    animation: pulsar 0.6s ease-out;
+}
+
+@keyframes pulsar {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.modal__titulo {
+    font-size: var(--fuente-xl);
+    color: var(--color-exito);
+    margin-bottom: var(--espaciado-sm);
+}
+
+.modal__mensaje {
+    color: var(--color-gris);
+    margin-bottom: var(--espaciado-lg);
+    line-height: 1.6;
+}
+
+.modal__detalles {
+    background: var(--color-fondo);
+    border-radius: var(--borde-md);
+    padding: var(--espaciado-md);
+    margin-bottom: var(--espaciado-lg);
+    text-align: left;
+}
+
+.modal__detalles p {
+    margin-bottom: var(--espaciado-xs);
+    font-size: var(--fuente-sm);
+}
+
+.modal__detalles strong {
+    color: var(--color-texto);
+}
+
+.modal__detalles span {
+    color: var(--color-primario);
+    font-weight: 600;
+}
+
+.modal__botones {
+    display: flex;
+    gap: var(--espaciado-sm);
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* =====================================================
+   ? ESTADOS Y FEEDBACK
+   ===================================================== */
+
+/* // Botón deshabilitado */
+.boton:disabled {
+    background-color: var(--color-gris);
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.boton:disabled:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+/* // Procesando pago */
+.boton--procesando {
+    position: relative;
+    color: transparent;
+}
+
+.boton--procesando::after {
+    content: '';
+    position: absolute;
+    width: 1.25rem;
+    height: 1.25rem;
+    top: 50%;
+    left: 50%;
+    margin-left: -0.625rem;
+    margin-top: -0.625rem;
+    border: 2px solid var(--color-blanco);
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: girar 0.8s linear infinite;
+}
+
+@keyframes girar {
+    to { transform: rotate(360deg); }
+}
+
+/* =====================================================
+   ? RESPONSIVE
+   ===================================================== */
+@media (max-width: 480px) {
+    .formulario__fila {
+        grid-template-columns: 1fr;
+    }
+    
+    .modal__contenido {
+        padding: var(--espaciado-lg);
+    }
+    
+    .modal__botones {
+        flex-direction: column;
+    }
+    
+    .modal__botones .boton {
+        width: 100%;
+    }
+}

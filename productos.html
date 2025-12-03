@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Catálogo de productos de Super Tienda - Encuentra todo lo que necesitas">
+    
+    <title>Productos - Super Tienda</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="imagenes/car.svg">
+    
+    <!-- Estilos -->
+    <link rel="stylesheet" href="estilos/base.css">
+    <link rel="stylesheet" href="estilos/componentes.css">
+    <link rel="stylesheet" href="estilos/productos.css">
+</head>
+<body>
+
+    <!-- =====================================================
+         ? CABECERA
+         ===================================================== -->
+    <header class="cabecera">
+        
+        <!-- Menú de navegación -->
+        <div class="menu contenedor">
+            <a href="index.html" class="menu__logo">Super Tienda</a>
+            
+            <input type="checkbox" id="menu-toggle" class="menu__toggle">
+            <label for="menu-toggle" class="menu__label">
+                <img src="imagenes/menu.png" class="menu__icono" alt="Menú">
+            </label>
+            
+            <nav class="navegacion">
+                <ul class="navegacion__lista" id="menu-navegacion">
+                    <li><a href="index.html" class="navegacion__enlace">Inicio</a></li>
+                    <li><a href="productos.html" class="navegacion__enlace navegacion__enlace--activo">Productos</a></li>
+                    <li><a href="login.html" class="navegacion__enlace">Iniciar Sesión</a></li>
+                    <li><a href="registro.html" class="navegacion__enlace">Registro</a></li>
+                    <li><a href="pagos.html" class="navegacion__enlace">Métodos de Pago</a></li>
+                    <li><a href="contactos.html" class="navegacion__enlace">Contacto</a></li>
+                </ul>
+            </nav>
+
+            <!-- Carrito de compras -->
+            <div class="carrito-contenedor">
+                <img id="carrito-icono" src="imagenes/car.svg" alt="Carrito" class="carrito__icono">
+                <span id="carrito-contador" class="carrito__contador" style="display: none;">0</span>
+                
+                <div id="carrito-dropdown" class="carrito__dropdown">
+                    <h4 class="carrito__titulo">🛒 Mi Carrito</h4>
+                    
+                    <table id="carrito-tabla" class="carrito__tabla">
+                        <thead>
+                            <tr>
+                                <th>Imagen</th>
+                                <th>Producto</th>
+                                <th>Precio</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                    
+                    <div class="carrito__acciones">
+                        <button id="boton-comprar" class="carrito__boton carrito__boton--comprar" disabled>
+                            💳 Comprar Ahora
+                        </button>
+                        <button id="boton-vaciar" class="carrito__boton carrito__boton--vaciar" disabled>
+                            🗑️ Vaciar Carrito
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contenido del header -->
+        <div class="cabecera__contenido contenedor">
+            <div class="cabecera__texto">
+                <span class="cabecera__subtitulo">Explora nuestro catálogo</span>
+                <h1 class="cabecera__titulo">Nuestros Productos</h1>
+                <p class="cabecera__descripcion">
+                    Descubre nuestra amplia selección de productos de alta calidad.
+                    Agrega tus favoritos al carrito y disfruta de una experiencia de compra única.
+                </p>
+                <div class="cabecera__botones">
+                    <a href="#productos-lista" class="boton boton--primario">Ver Catálogo</a>
+                    <a href="pagos.html" class="boton boton--contorno">Ir a Pagar</a>
+                </div>
+            </div>
+            <div class="cabecera__imagen">
+                <img src="imagenes/bag.png" alt="Productos">
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================
+         ? SECCIÓN DE PRODUCTOS
+         ===================================================== -->
+    <main class="productos contenedor" id="productos-lista">
+        <h2 class="productos__titulo">Catálogo de Productos</h2>
+        <p class="productos__descripcion">Haz clic en "Agregar al carrito" para comenzar tu compra</p>
+
+        <!-- Grid de productos -->
+        <div class="productos__grid" id="contenedor-productos">
+
+            <!-- Producto 1 -->
+            <article class="producto">
+                <div class="producto__imagen-contenedor">
+                    <img src="imagenes/pr1.png" alt="Leche de soya" class="producto__imagen">
+                </div>
+                <div class="producto__info">
+                    <h3 class="producto__nombre">Leche de Soya</h3>
+                    <p class="producto__descripcion">Calidad premium</p>
+                    <div class="producto__calificacion">
+                        <span class="estrellas">★★★★★</span>
+                        <span class="texto-secundario">(24)</span>
+                    </div>
+                    <p class="producto__precio">$6.000</p>
+                    <button class="boton boton--primario boton--bloque agregar-carrito" data-id="1">
+                        🛒 Agregar al Carrito
+                    </button>
+                </div>
+            </article>
+
+            <!-- Producto 2 -->
+            <article class="producto">
+                <div class="producto__imagen-contenedor">
+                    <img src="imagenes/pr2.png" alt="Fresas" class="producto__imagen">
+                </div>
+                <div class="producto__info">
+                    <h3 class="producto__nombre">Fresas Frescas</h3>
+                    <p class="producto__descripcion">Calidad premium</p>
+                    <div class="producto__calificacion">
+                        <span class="estrellas">★★★★☆</span>
+                        <span class="texto-secundario">(18)</span>
+                    </div>
+                    <p class="producto__precio">$6.000</p>
+                    <button class="boton boton--primario boton--bloque agregar-carrito" data-id="2">
+                        🛒 Agregar al Carrito
+                    </button>
+                </div>
+            </article>
+
+            <!-- Producto 3 -->
+            <article class="producto">
+                <div class="producto__imagen-contenedor">
+                    <img src="imagenes/pr3.png" alt="Almendras" class="producto__imagen">
+                </div>
+                <div class="producto__info">
+                    <h3 class="producto__nombre">Almendras</h3>
+                    <p class="producto__descripcion">Calidad premium</p>
+                    <div class="producto__calificacion">
+                        <span class="estrellas">★★★★★</span>
+                        <span class="texto-secundario">(32)</span>
+                    </div>
+                    <p class="producto__precio">$5.000</p>
+                    <button class="boton boton--primario boton--bloque agregar-carrito" data-id="3">
+                        🛒 Agregar al Carrito
+                    </button>
+                </div>
+            </article>
+
+            <!-- Producto 4 -->
+            <article class="producto">
+                <div class="producto__imagen-contenedor">
+                    <img src="imagenes/pr4.png" alt="Jugo de Uva" class="producto__imagen">
+                </div>
+                <div class="producto__info">
+                    <h3 class="producto__nombre">Jugo Natural de Uva</h3>
+                    <p class="producto__descripcion">Calidad premium</p>
+                    <div class="producto__calificacion">
+                        <span class="estrellas">★★★★☆</span>
+                        <span class="texto-secundario">(15)</span>
+                    </div>
+                    <p class="producto__precio">$3.000</p>
+                    <button class="boton boton--primario boton--bloque agregar-carrito" data-id="4">
+                        🛒 Agregar al Carrito
+                    </button>
+                </div>
+            </article>
+
+            <!-- Producto 5 -->
+            <article class="producto">
+                <div class="producto__imagen-contenedor">
+                    <img src="imagenes/pr5.png" alt="Carlos V" class="producto__imagen">
+                </div>
+                <div class="producto__info">
+                    <h3 class="producto__nombre">Carlos V</h3>
+                    <p class="producto__descripcion">Chocolate premium</p>
+                    <div class="producto__calificacion">
+                        <span class="estrellas">★★★★★</span>
+                        <span class="texto-secundario">(45)</span>
+                    </div>
+                    <p class="producto__precio">$3.000</p>
+                    <button class="boton boton--primario boton--bloque agregar-carrito" data-id="5">
+                        🛒 Agregar al Carrito
+                    </button>
+                </div>
+            </article>
+
+            <!-- Producto 6 -->
+            <article class="producto">
+                <div class="producto__imagen-contenedor">
+                    <img src="imagenes/pr6.png" alt="Vegetales" class="producto__imagen">
+                </div>
+                <div class="producto__info">
+                    <h3 class="producto__nombre">Vegetales Mixtos</h3>
+                    <p class="producto__descripcion">Frescos del día</p>
+                    <div class="producto__calificacion">
+                        <span class="estrellas">★★★★★</span>
+                        <span class="texto-secundario">(28)</span>
+                    </div>
+                    <p class="producto__precio">$6.000</p>
+                    <button class="boton boton--primario boton--bloque agregar-carrito" data-id="6">
+                        🛒 Agregar al Carrito
+                    </button>
+                </div>
+            </article>
+
+            <!-- Producto 7 -->
+            <article class="producto">
+                <div class="producto__imagen-contenedor">
+                    <img src="imagenes/pr7.png" alt="Florentinas" class="producto__imagen">
+                </div>
+                <div class="producto__info">
+                    <h3 class="producto__nombre">Florentinas</h3>
+                    <p class="producto__descripcion">Galletas artesanales</p>
+                    <div class="producto__calificacion">
+                        <span class="estrellas">★★★★☆</span>
+                        <span class="texto-secundario">(12)</span>
+                    </div>
+                    <p class="producto__precio">$1.900</p>
+                    <button class="boton boton--primario boton--bloque agregar-carrito" data-id="7">
+                        🛒 Agregar al Carrito
+                    </button>
+                </div>
+            </article>
+
+            <!-- Producto 8 -->
+            <article class="producto">
+                <div class="producto__imagen-contenedor">
+                    <img src="imagenes/pr8.png" alt="Leche en Caja" class="producto__imagen">
+                </div>
+                <div class="producto__info">
+                    <h3 class="producto__nombre">Leche en Caja</h3>
+                    <p class="producto__descripcion">Larga vida</p>
+                    <div class="producto__calificacion">
+                        <span class="estrellas">★★★★★</span>
+                        <span class="texto-secundario">(56)</span>
+                    </div>
+                    <p class="producto__precio">$2.500</p>
+                    <button class="boton boton--primario boton--bloque agregar-carrito" data-id="8">
+                        🛒 Agregar al Carrito
+                    </button>
+                </div>
+            </article>
+
+            <!-- Producto 9 -->
+            <article class="producto">
+                <div class="producto__imagen-contenedor">
+                    <img src="imagenes/pr9.png" alt="Xiocolat" class="producto__imagen">
+                </div>
+                <div class="producto__info">
+                    <h3 class="producto__nombre">Xiocolat</h3>
+                    <p class="producto__descripcion">Chocolate artesanal</p>
+                    <div class="producto__calificacion">
+                        <span class="estrellas">★★★★★</span>
+                        <span class="texto-secundario">(38)</span>
+                    </div>
+                    <p class="producto__precio">$6.000</p>
+                    <button class="boton boton--primario boton--bloque agregar-carrito" data-id="9">
+                        🛒 Agregar al Carrito
+                    </button>
+                </div>
+            </article>
+
+            <!-- Producto 10 -->
+            <article class="producto">
+                <div class="producto__imagen-contenedor">
+                    <img src="imagenes/pr10.png" alt="Crunch" class="producto__imagen">
+                </div>
+                <div class="producto__info">
+                    <h3 class="producto__nombre">Crunch</h3>
+                    <p class="producto__descripcion">Barra de chocolate</p>
+                    <div class="producto__calificacion">
+                        <span class="estrellas">★★★★☆</span>
+                        <span class="texto-secundario">(22)</span>
+                    </div>
+                    <p class="producto__precio">$10.000</p>
+                    <button class="boton boton--primario boton--bloque agregar-carrito" data-id="10">
+                        🛒 Agregar al Carrito
+                    </button>
+                </div>
+            </article>
+
+            <!-- Producto 11 -->
+            <article class="producto">
+                <div class="producto__imagen-contenedor">
+                    <img src="imagenes/pr11.png" alt="Maíz Tierno" class="producto__imagen">
+                </div>
+                <div class="producto__info">
+                    <h3 class="producto__nombre">Maíz Tierno</h3>
+                    <p class="producto__descripcion">Recién cosechado</p>
+                    <div class="producto__calificacion">
+                        <span class="estrellas">★★★★★</span>
+                        <span class="texto-secundario">(19)</span>
+                    </div>
+                    <p class="producto__precio">$7.000</p>
+                    <button class="boton boton--primario boton--bloque agregar-carrito" data-id="11">
+                        🛒 Agregar al Carrito
+                    </button>
+                </div>
+            </article>
+
+            <!-- Producto 12 -->
+            <article class="producto">
+                <div class="producto__imagen-contenedor">
+                    <img src="imagenes/pr12.png" alt="Frutos Secos" class="producto__imagen">
+                </div>
+                <div class="producto__info">
+                    <h3 class="producto__nombre">Frutos Secos</h3>
+                    <p class="producto__descripcion">Mix premium</p>
+                    <div class="producto__calificacion">
+                        <span class="estrellas">★★★★★</span>
+                        <span class="texto-secundario">(41)</span>
+                    </div>
+                    <p class="producto__precio">$3.000</p>
+                    <button class="boton boton--primario boton--bloque agregar-carrito" data-id="12">
+                        🛒 Agregar al Carrito
+                    </button>
+                </div>
+            </article>
+
+        </div>
+    </main>
+
+    <!-- =====================================================
+         ? FOOTER
+         ===================================================== -->
+    <footer class="pie-pagina">
+        <div class="pie-pagina__contenido contenedor">
+            <div class="pie-pagina__seccion">
+                <h3>Información Legal</h3>
+                <a href="#">Políticas de privacidad</a>
+                <a href="#">Términos y condiciones</a>
+                <a href="#">Cambios y devoluciones</a>
+            </div>
+            
+            <div class="pie-pagina__seccion">
+                <h3>Conócenos</h3>
+                <a href="#">Historia</a>
+                <a href="#">Quiénes somos</a>
+                <a href="#">Trabaja con nosotros</a>
+            </div>
+            
+            <div class="pie-pagina__seccion">
+                <h3>Contáctanos</h3>
+                <a href="#">Tel: 123-456-7890</a>
+                <a href="contactos.html">Formulario de contacto</a>
+            </div>
+        </div>
+        
+        <div class="pie-pagina__inferior contenedor">
+            <p>&copy; 2024 Super Tienda. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/principal.js"></script>
+    <script src="js/productos.js"></script>
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contactanos - Super Tienda. Estamos aqui para ayudarte.">
+    
+    <title>Contacto - Super Tienda</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="imagenes/car.svg">
+    
+    <!-- Estilos -->
+    <link rel="stylesheet" href="estilos/base.css">
+    <link rel="stylesheet" href="estilos/componentes.css">
+    <link rel="stylesheet" href="estilos/formularios.css">
+    <link rel="stylesheet" href="estilos/contacto.css">
+</head>
+<body>
+
+    <!-- CABECERA -->
+    <header class="cabecera">
+        <div class="menu contenedor">
+            <a href="index.html" class="menu__logo">Super Tienda</a>
+            
+            <input type="checkbox" id="menu-toggle" class="menu__toggle">
+            <label for="menu-toggle" class="menu__label">
+                <img src="imagenes/menu.png" class="menu__icono" alt="Menu">
+            </label>
+            
+            <nav class="navegacion">
+                <ul class="navegacion__lista" id="menu-navegacion">
+                    <li><a href="index.html" class="navegacion__enlace">Inicio</a></li>
+                    <li><a href="productos.html" class="navegacion__enlace">Productos</a></li>
+                    <li><a href="login.html" class="navegacion__enlace">Iniciar Sesion</a></li>
+                    <li><a href="registro.html" class="navegacion__enlace">Registro</a></li>
+                    <li><a href="pagos.html" class="navegacion__enlace">Metodos de Pago</a></li>
+                    <li><a href="contactos.html" class="navegacion__enlace navegacion__enlace--activo">Contacto</a></li>
+                </ul>
+            </nav>
+
+            <div class="carrito-contenedor">
+                <img src="imagenes/car.svg" alt="Carrito" class="carrito__icono">
+                <span id="carrito-contador" class="carrito__contador" style="display: none;">0</span>
+            </div>
+        </div>
+
+        <div class="cabecera__contenido contenedor">
+            <div class="cabecera__texto">
+                <span class="cabecera__subtitulo">Estamos para ayudarte</span>
+                <h1 class="cabecera__titulo">Contactanos</h1>
+                <p class="cabecera__descripcion">
+                    Tienes alguna pregunta o comentario? Nos encantaria escucharte.
+                    Nuestro equipo esta listo para brindarte la mejor atencion.
+                </p>
+                <div class="cabecera__botones">
+                    <a href="#formulario-contacto" class="boton boton--primario">Enviar Mensaje</a>
+                    <a href="#ubicacion" class="boton boton--contorno">Ver Ubicacion</a>
+                </div>
+            </div>
+            <div class="cabecera__imagen">
+                <img src="imagenes/contacto.webp" alt="Contactanos">
+            </div>
+        </div>
+    </header>
+
+    <!-- SECCION DE CONTACTO -->
+    <main class="contacto-seccion">
+        <div class="contenedor">
+            <h2 class="seccion__titulo">Como Podemos Ayudarte?</h2>
+            
+            <div class="contacto-grid">
+                <aside class="contacto-info">
+                    <h3 class="contacto-info__titulo">Informacion de Contacto</h3>
+                    
+                    <div class="info-item">
+                        <span class="info-item__icono"></span>
+                        <div class="info-item__contenido">
+                            <h4 class="info-item__titulo">Direccion</h4>
+                            <p>Calle Falsa 123, Ciudad</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <span class="info-item__icono"></span>
+                        <div class="info-item__contenido">
+                            <h4 class="info-item__titulo">Telefono</h4>
+                            <a href="tel:+571234567890">123-456-7890</a>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <span class="info-item__icono"></span>
+                        <div class="info-item__contenido">
+                            <h4 class="info-item__titulo">Correo Electronico</h4>
+                            <a href="mailto:info@supertienda.com">info@supertienda.com</a>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <span class="info-item__icono"></span>
+                        <div class="info-item__contenido">
+                            <h4 class="info-item__titulo">Horario de Atencion</h4>
+                            <p>Lunes a Viernes: 8:00 AM - 6:00 PM</p>
+                            <p>Sabados: 9:00 AM - 2:00 PM</p>
+                        </div>
+                    </div>
+                    
+                    <div class="redes-sociales">
+                        <h4 class="redes-sociales__titulo">Siguenos</h4>
+                        <div class="redes-sociales__iconos">
+                            <a href="#" class="red-social" aria-label="Facebook"></a>
+                            <a href="#" class="red-social" aria-label="Instagram"></a>
+                            <a href="#" class="red-social" aria-label="Twitter"></a>
+                            <a href="#" class="red-social" aria-label="WhatsApp"></a>
+                        </div>
+                    </div>
+                </aside>
+                
+                <div id="formulario-contacto" class="formulario-contacto-contenedor">
+                    <form id="formulario-contacto-form" class="formulario-contacto">
+                        <h3 class="formulario-contacto__titulo">Envianos un Mensaje</h3>
+                        
+                        <div class="formulario__campo-grupo">
+                            <label for="nombre-contacto">Nombre Completo</label>
+                            <input type="text" id="nombre-contacto" name="nombre" placeholder="Tu nombre completo" required autocomplete="name">
+                        </div>
+                        
+                        <div class="formulario__campo-grupo">
+                            <label for="correo-contacto">Correo Electronico</label>
+                            <input type="email" id="correo-contacto" name="correo" placeholder="tu@email.com" required autocomplete="email">
+                        </div>
+                        
+                        <div class="formulario__campo-grupo">
+                            <label for="telefono-contacto">Telefono (opcional)</label>
+                            <input type="tel" id="telefono-contacto" name="telefono" placeholder="300 123 4567" autocomplete="tel">
+                        </div>
+                        
+                        <div class="formulario__campo-grupo">
+                            <label for="asunto">Asunto</label>
+                            <select id="asunto" name="asunto" required>
+                                <option value="">Selecciona un tema</option>
+                                <option value="consulta">Consulta General</option>
+                                <option value="pedido">Informacion de Pedido</option>
+                                <option value="devolucion">Cambios y Devoluciones</option>
+                                <option value="queja">Quejas y Reclamos</option>
+                                <option value="otro">Otro</option>
+                            </select>
+                        </div>
+                        
+                        <div class="formulario__campo-grupo">
+                            <label for="mensaje">Mensaje</label>
+                            <textarea id="mensaje" name="mensaje" rows="5" placeholder="En que podemos ayudarte?" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="boton boton--primario formulario__boton-enviar">
+                            Enviar Mensaje
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- SECCION DEL MAPA -->
+    <section id="ubicacion" class="mapa-seccion">
+        <div class="contenedor">
+            <h2 class="seccion__titulo">Nuestra Ubicacion</h2>
+            <div class="mapa-contenedor">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3976.123456789!2d-74.123456789!3d4.123456789!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNMKwMDcnMjQuNCJOIDc0wrAwNyc0OC40Ilc!5e0!3m2!1ses!2sco!4v1234567890" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Ubicacion de Super Tienda" class="mapa__iframe"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- PIE DE PAGINA -->
+    <footer class="pie-pagina">
+        <div class="pie-pagina__contenido contenedor">
+            <div class="pie-pagina__columna">
+                <h3 class="pie-pagina__titulo">INFORMACION LEGAL</h3>
+                <ul class="pie-pagina__lista">
+                    <li><a href="#">Politicas de privacidad</a></li>
+                    <li><a href="#">Terminos y condiciones</a></li>
+                    <li><a href="#">Cambios y devoluciones</a></li>
+                    <li><a href="#">Reglamento cliente amigo</a></li>
+                </ul>
+            </div>
+            <div class="pie-pagina__columna">
+                <h3 class="pie-pagina__titulo">CONOCENOS</h3>
+                <ul class="pie-pagina__lista">
+                    <li><a href="#">Historia</a></li>
+                    <li><a href="#">Puntos de venta</a></li>
+                    <li><a href="#">Quienes somos</a></li>
+                    <li><a href="#">Trabaja con nosotros</a></li>
+                </ul>
+            </div>
+            <div class="pie-pagina__columna">
+                <h3 class="pie-pagina__titulo">INFORMACION DE INTERES</h3>
+                <ul class="pie-pagina__lista">
+                    <li><a href="#">Empleados</a></li>
+                    <li><a href="#">Ofertas</a></li>
+                    <li><a href="#">Novedades</a></li>
+                    <li><a href="#">Eventos</a></li>
+                </ul>
+            </div>
+            <div class="pie-pagina__columna">
+                <h3 class="pie-pagina__titulo">CONTACTANOS</h3>
+                <ul class="pie-pagina__lista">
+                    <li><a href="#">Super Tienda</a></li>
+                    <li><a href="#">Calle Falsa 123</a></li>
+                    <li><a href="#">NIT. 905.000.72-8</a></li>
+                    <li><a href="#">Tel: 123-456-7890</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="pie-pagina__inferior contenedor">
+            <p>2024 Super Tienda. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+    
+    <script src="js/principal.js"></script>
+    <script src="js/contacto.js"></script>
+</body>
+</html>

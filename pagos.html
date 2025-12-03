@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Métodos de pago disponibles en Super Tienda - Pago seguro y conveniente">
+    
+    <title>Métodos de Pago - Super Tienda</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="imagenes/car.svg">
+    
+    <!-- Estilos -->
+    <link rel="stylesheet" href="estilos/base.css">
+    <link rel="stylesheet" href="estilos/componentes.css">
+    <link rel="stylesheet" href="estilos/formularios.css">
+    <link rel="stylesheet" href="estilos/pagos.css">
+</head>
+<body>
+
+    <!-- =====================================================
+         ? CABECERA
+         ===================================================== -->
+    <header class="cabecera">
+        <!-- Menú de navegación -->
+        <div class="menu contenedor">
+            <a href="index.html" class="menu__logo">Super Tienda</a>
+            
+            <input type="checkbox" id="menu-toggle" class="menu__toggle">
+            <label for="menu-toggle" class="menu__label">
+                <img src="imagenes/menu.png" class="menu__icono" alt="Menú">
+            </label>
+            
+            <nav class="navegacion">
+                <ul class="navegacion__lista" id="menu-navegacion">
+                    <li><a href="index.html" class="navegacion__enlace">Inicio</a></li>
+                    <li><a href="productos.html" class="navegacion__enlace">Productos</a></li>
+                    <li><a href="login.html" class="navegacion__enlace">Iniciar Sesión</a></li>
+                    <li><a href="registro.html" class="navegacion__enlace">Registro</a></li>
+                    <li><a href="pagos.html" class="navegacion__enlace navegacion__enlace--activo">Métodos de Pago</a></li>
+                    <li><a href="contactos.html" class="navegacion__enlace">Contacto</a></li>
+                </ul>
+            </nav>
+
+            <!-- Carrito -->
+            <div class="carrito-contenedor">
+                <img src="imagenes/car.svg" alt="Carrito" class="carrito__icono">
+                <span id="carrito-contador" class="carrito__contador" style="display: none;">0</span>
+            </div>
+        </div>
+
+        <!-- Contenido del header -->
+        <div class="cabecera__contenido contenedor">
+            <div class="cabecera__texto">
+                <span class="cabecera__subtitulo">Pago seguro</span>
+                <h1 class="cabecera__titulo">Métodos de Pago</h1>
+                <p class="cabecera__descripcion">
+                    Ofrecemos diversas opciones de pago para que realices tus compras 
+                    de manera segura y conveniente. Selecciona tu método preferido.
+                </p>
+                <div class="cabecera__botones">
+                    <a href="#seccion-pago" class="boton boton--primario">Pagar Ahora</a>
+                    <a href="productos.html" class="boton boton--contorno">Ver Productos</a>
+                </div>
+            </div>
+            <div class="cabecera__imagen">
+                <img src="imagenes/pse.jpg" alt="Métodos de pago disponibles">
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================
+         ? SECCIÓN DE PAGO
+         ===================================================== -->
+    <main id="seccion-pago" class="pagos-seccion">
+        <div class="contenedor">
+            <h2 class="seccion__titulo">Finaliza tu Compra</h2>
+            
+            <div class="pagos-grid">
+                <!-- Panel izquierdo: Métodos y Resumen -->
+                <aside class="pagos-info">
+                    <!-- Métodos de pago -->
+                    <div class="metodos-pago">
+                        <h3 class="metodos-pago__titulo">Métodos Disponibles</h3>
+                        
+                        <div class="metodo-item" data-metodo="credito">
+                            <span class="metodo-item__icono">💳</span>
+                            <span class="metodo-item__nombre">Tarjeta de Crédito</span>
+                        </div>
+                        
+                        <div class="metodo-item" data-metodo="debito">
+                            <span class="metodo-item__icono">💳</span>
+                            <span class="metodo-item__nombre">Tarjeta Débito</span>
+                        </div>
+                        
+                        <div class="metodo-item" data-metodo="nequi">
+                            <span class="metodo-item__icono">📱</span>
+                            <span class="metodo-item__nombre">Nequi</span>
+                        </div>
+                        
+                        <div class="metodo-item" data-metodo="daviplata">
+                            <span class="metodo-item__icono">📱</span>
+                            <span class="metodo-item__nombre">Daviplata</span>
+                        </div>
+                        
+                        <div class="metodo-item" data-metodo="efectivo">
+                            <span class="metodo-item__icono">💵</span>
+                            <span class="metodo-item__nombre">Pago en Efectivo</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Resumen del carrito -->
+                    <div class="resumen-carrito">
+                        <h3 class="resumen-carrito__titulo">Tu Carrito</h3>
+                        <div id="resumen-productos" class="resumen-productos">
+                            <!-- Se llena dinámicamente con JS -->
+                            <p class="resumen-vacio">Tu carrito está vacío</p>
+                        </div>
+                        <div class="resumen-total">
+                            <span>Total:</span>
+                            <span id="total-pagar" class="total-precio">$0</span>
+                        </div>
+                    </div>
+                </aside>
+                
+                <!-- Panel derecho: Formulario de pago -->
+                <div class="formulario-pago-contenedor">
+                    <form id="formulario-pago" class="formulario-pago">
+                        <h3 class="formulario-pago__titulo">Datos de Envío y Pago</h3>
+                        
+                        <div class="formulario__campo-grupo">
+                            <label for="metodo-pago">Método de Pago</label>
+                            <select id="metodo-pago" name="metodo" required>
+                                <option value="">Selecciona un método</option>
+                                <option value="credito">Tarjeta de Crédito</option>
+                                <option value="debito">Tarjeta Débito</option>
+                                <option value="nequi">Nequi</option>
+                                <option value="daviplata">Daviplata</option>
+                                <option value="efectivo">Pago en Efectivo (Contraentrega)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="formulario__campo-grupo">
+                            <label for="nombre-completo">Nombre Completo</label>
+                            <input 
+                                type="text" 
+                                id="nombre-completo" 
+                                name="nombre" 
+                                placeholder="Tu nombre completo" 
+                                required
+                                autocomplete="name"
+                            >
+                        </div>
+                        
+                        <div class="formulario__campo-grupo">
+                            <label for="correo-pago">Correo Electrónico</label>
+                            <input 
+                                type="email" 
+                                id="correo-pago" 
+                                name="correo" 
+                                placeholder="tu@email.com" 
+                                required
+                                autocomplete="email"
+                            >
+                        </div>
+                        
+                        <div class="formulario__campo-grupo">
+                            <label for="telefono">Teléfono</label>
+                            <input 
+                                type="tel" 
+                                id="telefono" 
+                                name="telefono" 
+                                placeholder="300 123 4567"
+                                autocomplete="tel"
+                            >
+                        </div>
+                        
+                        <div class="formulario__campo-grupo">
+                            <label for="direccion">Dirección de Envío</label>
+                            <input 
+                                type="text" 
+                                id="direccion" 
+                                name="direccion" 
+                                placeholder="Calle, número, ciudad" 
+                                required
+                                autocomplete="street-address"
+                            >
+                        </div>
+                        
+                        <!-- Campos adicionales para tarjeta (ocultos por defecto) -->
+                        <div id="campos-tarjeta" class="campos-tarjeta" style="display: none;">
+                            <div class="formulario__campo-grupo">
+                                <label for="numero-tarjeta">Número de Tarjeta</label>
+                                <input 
+                                    type="text" 
+                                    id="numero-tarjeta" 
+                                    name="numeroTarjeta" 
+                                    placeholder="1234 5678 9012 3456"
+                                    maxlength="19"
+                                    autocomplete="cc-number"
+                                >
+                            </div>
+                            
+                            <div class="formulario__fila">
+                                <div class="formulario__campo-grupo">
+                                    <label for="fecha-expiracion">Fecha Exp.</label>
+                                    <input 
+                                        type="text" 
+                                        id="fecha-expiracion" 
+                                        name="fechaExp" 
+                                        placeholder="MM/AA"
+                                        maxlength="5"
+                                        autocomplete="cc-exp"
+                                    >
+                                </div>
+                                <div class="formulario__campo-grupo">
+                                    <label for="cvv">CVV</label>
+                                    <input 
+                                        type="text" 
+                                        id="cvv" 
+                                        name="cvv" 
+                                        placeholder="123"
+                                        maxlength="4"
+                                        autocomplete="cc-csc"
+                                    >
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" id="btn-confirmar-pago" class="boton boton--primario formulario__boton-enviar" disabled>
+                            Confirmar Pago
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- =====================================================
+         ? MODAL DE COMPRA EXITOSA
+         ===================================================== -->
+    <div id="modal-exito" class="modal" style="display: none;">
+        <div class="modal__contenido">
+            <div class="modal__icono-exito">✓</div>
+            <h2 class="modal__titulo">¡Compra Exitosa!</h2>
+            <p class="modal__mensaje">
+                Tu pedido ha sido procesado correctamente. 
+                Recibirás un correo de confirmación en breve.
+            </p>
+            <div class="modal__detalles">
+                <p><strong>Número de Orden:</strong> <span id="numero-orden"></span></p>
+                <p><strong>Total Pagado:</strong> <span id="total-pagado"></span></p>
+                <p><strong>Método:</strong> <span id="metodo-usado"></span></p>
+            </div>
+            <div class="modal__botones">
+                <a href="productos.html" class="boton boton--primario">Seguir Comprando</a>
+                <button id="btn-cerrar-modal" class="boton boton--contorno">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================
+         ? PIE DE PÁGINA
+         ===================================================== -->
+    <footer class="pie-pagina">
+        <div class="pie-pagina__contenido contenedor">
+            <div class="pie-pagina__columna">
+                <h3 class="pie-pagina__titulo">INFORMACIÓN LEGAL</h3>
+                <ul class="pie-pagina__lista">
+                    <li><a href="#">Políticas de privacidad</a></li>
+                    <li><a href="#">Términos y condiciones</a></li>
+                    <li><a href="#">Cambios y devoluciones</a></li>
+                    <li><a href="#">Reglamento cliente amigo</a></li>
+                </ul>
+            </div>
+            <div class="pie-pagina__columna">
+                <h3 class="pie-pagina__titulo">CONÓCENOS</h3>
+                <ul class="pie-pagina__lista">
+                    <li><a href="#">Historia</a></li>
+                    <li><a href="#">Puntos de venta</a></li>
+                    <li><a href="#">Quiénes somos</a></li>
+                    <li><a href="#">Trabaja con nosotros</a></li>
+                </ul>
+            </div>
+            <div class="pie-pagina__columna">
+                <h3 class="pie-pagina__titulo">INFORMACIÓN DE INTERÉS</h3>
+                <ul class="pie-pagina__lista">
+                    <li><a href="#">Empleados</a></li>
+                    <li><a href="#">Ofertas</a></li>
+                    <li><a href="#">Novedades</a></li>
+                    <li><a href="#">Eventos</a></li>
+                </ul>
+            </div>
+            <div class="pie-pagina__columna">
+                <h3 class="pie-pagina__titulo">CONTÁCTANOS</h3>
+                <ul class="pie-pagina__lista">
+                    <li><a href="#">Super Tienda</a></li>
+                    <li><a href="#">Calle Falsa 123</a></li>
+                    <li><a href="#">NIT. 905.000.72-8</a></li>
+                    <li><a href="#">Tel: 123-456-7890</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="pie-pagina__inferior contenedor">
+            <p>&copy; 2024 Super Tienda. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+    
+    <!-- Scripts -->
+    <script src="js/principal.js"></script>
+    <script src="js/pagos.js"></script>
+</body>
+</html>

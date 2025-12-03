@@ -1,0 +1,213 @@
+/**
+ * =====================================================
+ * ESTILOS ESPECÍFICOS - PÁGINA DE CONTACTO
+ * Super Tienda - Módulo de Contacto
+ * =====================================================
+ */
+
+/* =====================================================
+   ? SECCIÓN DE CONTACTO - LAYOUT
+   ===================================================== */
+.contacto-seccion {
+    padding: var(--espaciado-2xl) 0;
+    background-color: var(--color-fondo);
+    min-height: 60vh;
+}
+
+.seccion__titulo {
+    text-align: center;
+    font-size: var(--fuente-2xl);
+    color: var(--color-texto);
+    margin-bottom: var(--espaciado-xl);
+}
+
+.contacto-grid {
+    display: grid;
+    gap: var(--espaciado-xl);
+}
+
+/* // Mobile First: Una columna */
+@media (min-width: 768px) {
+    .contacto-grid {
+        grid-template-columns: 1fr 1.2fr;
+        align-items: start;
+    }
+}
+
+/* =====================================================
+   ? PANEL DE INFORMACIÓN (IZQUIERDO)
+   ===================================================== */
+.contacto-info {
+    background: var(--color-blanco);
+    border-radius: var(--borde-lg);
+    padding: var(--espaciado-xl);
+    box-shadow: var(--sombra-sm);
+}
+
+.contacto-info__titulo {
+    font-size: var(--fuente-xl);
+    color: var(--color-texto);
+    margin-bottom: var(--espaciado-lg);
+    padding-bottom: var(--espaciado-sm);
+    border-bottom: 2px solid var(--color-primario);
+}
+
+/* -- Items de información -- */
+.info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--espaciado-md);
+    margin-bottom: var(--espaciado-lg);
+    padding-bottom: var(--espaciado-md);
+    border-bottom: 1px solid var(--color-borde);
+}
+
+.info-item:last-of-type {
+    border-bottom: none;
+    margin-bottom: var(--espaciado-md);
+}
+
+.info-item__icono {
+    font-size: var(--fuente-xl);
+    width: 2.5rem;
+    height: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-primario-claro);
+    border-radius: var(--borde-redondo);
+    flex-shrink: 0;
+}
+
+.info-item__contenido {
+    flex: 1;
+}
+
+.info-item__titulo {
+    font-size: var(--fuente-base);
+    color: var(--color-texto);
+    margin-bottom: var(--espaciado-xs);
+    font-weight: 600;
+}
+
+.info-item__contenido p,
+.info-item__contenido a {
+    font-size: var(--fuente-sm);
+    color: var(--color-gris);
+    line-height: 1.6;
+}
+
+.info-item__contenido a {
+    color: var(--color-primario);
+    text-decoration: none;
+    transition: var(--transicion-rapida);
+}
+
+.info-item__contenido a:hover {
+    color: var(--color-primario-oscuro);
+    text-decoration: underline;
+}
+
+/* -- Redes sociales -- */
+.redes-sociales {
+    margin-top: var(--espaciado-lg);
+    padding-top: var(--espaciado-lg);
+    border-top: 2px solid var(--color-borde);
+}
+
+.redes-sociales__titulo {
+    font-size: var(--fuente-base);
+    color: var(--color-texto);
+    margin-bottom: var(--espaciado-md);
+    font-weight: 600;
+}
+
+.redes-sociales__iconos {
+    display: flex;
+    gap: var(--espaciado-sm);
+}
+
+.red-social {
+    width: 2.5rem;
+    height: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-primario);
+    color: var(--color-blanco);
+    border-radius: var(--borde-redondo);
+    font-size: var(--fuente-lg);
+    text-decoration: none;
+    transition: var(--transicion-normal);
+}
+
+.red-social:hover {
+    background: var(--color-primario-oscuro);
+    transform: translateY(-3px);
+    box-shadow: var(--sombra-md);
+}
+
+/* =====================================================
+   ? FORMULARIO DE CONTACTO (DERECHO)
+   ===================================================== */
+.formulario-contacto-contenedor {
+    background: var(--color-blanco);
+    border-radius: var(--borde-lg);
+    padding: var(--espaciado-xl);
+    box-shadow: var(--sombra-md);
+}
+
+.formulario-contacto__titulo {
+    font-size: var(--fuente-xl);
+    color: var(--color-texto);
+    margin-bottom: var(--espaciado-lg);
+    text-align: center;
+}
+
+/* -- Textarea específico -- */
+.formulario-contacto textarea {
+    resize: vertical;
+    min-height: 8rem;
+}
+
+/* =====================================================
+   ? SECCIÓN DEL MAPA
+   ===================================================== */
+.mapa-seccion {
+    padding: var(--espaciado-2xl) 0;
+    background: var(--color-blanco);
+}
+
+.mapa-contenedor {
+    border-radius: var(--borde-lg);
+    overflow: hidden;
+    box-shadow: var(--sombra-md);
+}
+
+.mapa__iframe {
+    display: block;
+    width: 100%;
+    height: 28rem;
+    border: none;
+}
+
+/* =====================================================
+   ? RESPONSIVE
+   ===================================================== */
+@media (max-width: 480px) {
+    .contacto-info {
+        padding: var(--espaciado-lg);
+    }
+    
+    .formulario-contacto-contenedor {
+        padding: var(--espaciado-lg);
+    }
+    
+    .mapa__iframe {
+        height: 18rem;
+    }
+    
+    .redes-sociales__iconos {
+        justify-content: center;
+    }
+}

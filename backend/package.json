@@ -1,0 +1,33 @@
+{
+  "name": "super-tienda-backend",
+  "version": "1.0.0",
+  "description": "API REST profesional para Super Tienda - Sistema de comercio electrónico",
+  "main": "server.js",
+  "scripts": {
+    "inicio": "node server.js",
+    "start": "node server.js",
+    "desarrollo": "nodemon server.js",
+    "dev": "nodemon server.js",
+    "test": "jest --coverage",
+    "bd:crear": "mysql -u root -p1234 < basedatos/super_tienda_esquema.sql"
+  },
+  "dependencies": {
+    "bcrypt": "^5.1.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.0.0",
+    "express": "^4.22.1",
+    "express-validator": "^7.0.1",
+    "helmet": "^7.1.0",
+    "jsonwebtoken": "^9.0.0",
+    "mysql2": "^3.3.0"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "nodemon": "^2.0.22",
+    "supertest": "^6.3.3"
+  },
+  "keywords": ["api", "rest", "express", "mysql", "jwt", "tienda", "ecommerce"],
+  "author": "Super Tienda",
+  "license": "ISC",
+  "type": "commonjs"
+}

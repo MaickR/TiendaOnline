@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Inicia sesión en Super Tienda">
+    
+    <title>Iniciar Sesión - Super Tienda</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="imagenes/car.svg">
+    
+    <!-- Estilos -->
+    <link rel="stylesheet" href="estilos/base.css">
+    <link rel="stylesheet" href="estilos/componentes.css">
+    <link rel="stylesheet" href="estilos/formularios.css">
+</head>
+<body class="formulario-pagina">
+
+    <!-- =====================================================
+         ? CABECERA
+         ===================================================== -->
+    <header class="cabecera">
+        <!-- Menú de navegación -->
+        <div class="menu contenedor">
+            <a href="index.html" class="menu__logo">Super Tienda</a>
+            
+            <input type="checkbox" id="menu-toggle" class="menu__toggle">
+            <label for="menu-toggle" class="menu__label">
+                <img src="imagenes/menu.png" class="menu__icono" alt="Menú">
+            </label>
+            
+            <nav class="navegacion">
+                <ul class="navegacion__lista" id="menu-navegacion">
+                    <li><a href="index.html" class="navegacion__enlace">Inicio</a></li>
+                    <li><a href="productos.html" class="navegacion__enlace">Productos</a></li>
+                    <li><a href="login.html" class="navegacion__enlace navegacion__enlace--activo">Iniciar Sesión</a></li>
+                    <li><a href="registro.html" class="navegacion__enlace">Registro</a></li>
+                    <li><a href="pagos.html" class="navegacion__enlace">Métodos de Pago</a></li>
+                    <li><a href="contactos.html" class="navegacion__enlace">Contacto</a></li>
+                </ul>
+            </nav>
+
+            <!-- Carrito -->
+            <div class="carrito-contenedor">
+                <img src="imagenes/car.svg" alt="Carrito" class="carrito__icono">
+                <span id="carrito-contador" class="carrito__contador" style="display: none;">0</span>
+            </div>
+        </div>
+
+        <!-- Contenido del header -->
+        <div class="cabecera__contenido contenedor">
+            <div class="cabecera__texto">
+                <span class="cabecera__subtitulo">Bienvenido de nuevo</span>
+                <h1 class="cabecera__titulo">Iniciar Sesión</h1>
+                <p class="cabecera__descripcion">
+                    Accede a tu cuenta para disfrutar de una experiencia de compra personalizada.
+                    Rastrea tus pedidos y accede a ofertas exclusivas.
+                </p>
+                <div class="cabecera__botones">
+                    <a href="productos.html" class="boton boton--primario">Ver Productos</a>
+                    <a href="registro.html" class="boton boton--contorno">Crear Cuenta</a>
+                </div>
+            </div>
+            <div class="cabecera__imagen">
+                <img src="imagenes/login.webp" alt="Login">
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================
+         ? FORMULARIO DE LOGIN
+         ===================================================== -->
+    <main class="formulario-contenedor">
+        <div class="formulario-tarjeta">
+            <h2 class="formulario-tarjeta__titulo">Iniciar Sesión</h2>
+
+            <form id="formulario-login">
+                <div class="formulario__campo-grupo">
+                    <label for="correo">Correo electrónico</label>
+                    <input 
+                        type="email" 
+                        id="correo" 
+                        name="correo" 
+                        placeholder="ejemplo@correo.com" 
+                        required
+                        autocomplete="email"
+                    >
+                </div>
+                
+                <div class="formulario__campo-grupo">
+                    <label for="contrasena">Contraseña</label>
+                    <input 
+                        type="password" 
+                        id="contrasena" 
+                        name="contrasena" 
+                        placeholder="Tu contraseña" 
+                        required
+                        autocomplete="current-password"
+                    >
+                </div>
+                
+                <button type="submit" class="boton boton--primario formulario__boton-enviar">
+                    Ingresar
+                </button>
+            </form>
+
+            <p class="formulario__enlace">
+                ¿No tienes cuenta? <a href="registro.html">Regístrate aquí</a>
+            </p>
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="js/principal.js"></script>
+    <script src="js/autenticacion.js"></script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+/**
+ * ? Productos.css - Estilos de la página de productos
+ * @description Grid de productos y tarjetas
+ * @version 1.0.0
+ */
+
+/* =====================================================
+   ? SECCIÓN DE PRODUCTOS
+   ===================================================== */
+
+.productos {
+  padding: var(--espacio-12) var(--espacio-4);
+  background-color: var(--color-blanco);
+}
+
+.productos__titulo {
+  font-size: var(--texto-3xl);
+  font-weight: var(--fuente-peso-bold);
+  color: var(--color-texto);
+  text-align: center;
+  margin-bottom: var(--espacio-2);
+}
+
+.productos__descripcion {
+  text-align: center;
+  color: var(--color-texto-secundario);
+  margin-bottom: var(--espacio-10);
+}
+
+/* Grid de productos */
+.productos__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: var(--espacio-6);
+}
+
+/* =====================================================
+   ? TARJETA DE PRODUCTO
+   ===================================================== */
+
+.producto {
+  background-color: var(--color-blanco);
+  border-radius: var(--radio-xl);
+  box-shadow: var(--sombra-md);
+  overflow: hidden;
+  transition: transform var(--transicion-normal), box-shadow var(--transicion-normal);
+  border-top: 0.1875rem solid var(--color-primario);
+}
+
+.producto:hover {
+  transform: translateY(-0.5rem);
+  box-shadow: var(--sombra-xl);
+}
+
+/* Contenedor de imagen */
+.producto__imagen-contenedor {
+  position: relative;
+  background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+  padding: var(--espacio-4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 12.5rem;
+}
+
+.producto__imagen {
+  max-height: 10rem;
+  width: auto;
+  object-fit: contain;
+  transition: transform var(--transicion-normal);
+}
+
+.producto:hover .producto__imagen {
+  transform: scale(1.05);
+}
+
+/* Badge de descuento */
+.producto__badge {
+  position: absolute;
+  top: var(--espacio-3);
+  right: var(--espacio-3);
+  background-color: var(--color-error);
+  color: var(--color-blanco);
+  padding: var(--espacio-1) var(--espacio-3);
+  border-radius: var(--radio-2xl);
+  font-size: var(--texto-xs);
+  font-weight: var(--fuente-peso-bold);
+}
+
+/* Información del producto */
+.producto__info {
+  padding: var(--espacio-5);
+}
+
+.producto__nombre {
+  font-size: var(--texto-lg);
+  font-weight: var(--fuente-peso-semibold);
+  color: var(--color-texto);
+  margin-bottom: var(--espacio-2);
+  text-transform: capitalize;
+}
+
+.producto__descripcion {
+  font-size: var(--texto-sm);
+  color: var(--color-texto-secundario);
+  margin-bottom: var(--espacio-3);
+  text-align: left;
+}
+
+/* Calificación */
+.producto__calificacion {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  margin-bottom: var(--espacio-3);
+}
+
+.estrellas {
+  color: #ffc107;
+  font-size: var(--texto-sm);
+  letter-spacing: 0.0625rem;
+}
+
+/* Precio */
+.producto__precio {
+  font-size: var(--texto-xl);
+  font-weight: var(--fuente-peso-bold);
+  color: var(--color-acento);
+  margin-bottom: var(--espacio-4);
+  text-align: left;
+}
+
+/* Botón agregar */
+.producto .boton {
+  font-size: var(--texto-sm);
+}
+
+/* Estado agregado */
+.producto .boton--agregado {
+  background-color: var(--color-secundario);
+  pointer-events: none;
+}
+
+/* =====================================================
+   ? RESPONSIVE
+   ===================================================== */
+
+@media (min-width: 48rem) {
+  .productos__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 62rem) {
+  .productos__grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  
+  .productos__titulo {
+    font-size: var(--texto-4xl);
+  }
+}
+
+@media (max-width: 30rem) {
+  .productos__grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .producto__imagen-contenedor {
+    min-height: 10rem;
+  }
+}

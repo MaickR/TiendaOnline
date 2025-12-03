@@ -1,0 +1,246 @@
+/**
+ * ? Index.css - Estilos específicos de la página de inicio
+ * @description Ofertas y testimonios
+ * @version 1.0.0
+ * 
+ * * Secciones:
+ * * - Ofertas destacadas
+ * * - Testimonios de clientes
+ */
+
+/* =====================================================
+   ? SECCIÓN DE OFERTAS
+   ===================================================== */
+
+.ofertas {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espacio-5);
+  padding: var(--espacio-10) var(--espacio-4);
+}
+
+.oferta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--espacio-6);
+  border-radius: var(--radio-xl);
+  box-shadow: var(--sombra-md);
+  transition: transform var(--transicion-normal), box-shadow var(--transicion-normal);
+}
+
+.oferta:hover {
+  transform: translateY(-0.3125rem);
+  box-shadow: var(--sombra-lg);
+}
+
+/* Variantes de color */
+.oferta--verde {
+  background: linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 100%);
+}
+
+.oferta--naranja {
+  background: linear-gradient(135deg, #FFF3E0 0%, #FFE0B2 100%);
+}
+
+.oferta--azul {
+  background: linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 100%);
+}
+
+/* Contenido de la oferta */
+.oferta__texto {
+  flex: 1;
+}
+
+.oferta__titulo {
+  font-size: var(--texto-xl);
+  font-weight: var(--fuente-peso-bold);
+  color: var(--color-texto);
+  margin-bottom: var(--espacio-2);
+  text-transform: capitalize;
+}
+
+.oferta__descripcion {
+  font-size: var(--texto-sm);
+  color: var(--color-texto-secundario);
+  margin-bottom: var(--espacio-3);
+}
+
+.oferta__enlace {
+  font-size: var(--texto-sm);
+  font-weight: var(--fuente-peso-semibold);
+  color: var(--color-primario);
+  transition: color var(--transicion-normal);
+}
+
+.oferta__enlace:hover {
+  color: var(--color-secundario);
+}
+
+/* Imagen de la oferta */
+.oferta__imagen img {
+  height: 5rem;
+  width: auto;
+  object-fit: contain;
+  transition: transform var(--transicion-normal);
+}
+
+.oferta:hover .oferta__imagen img {
+  transform: scale(1.1);
+}
+
+/* =====================================================
+   ? SECCIÓN DE TESTIMONIOS
+   ===================================================== */
+
+.testimonios {
+  padding: var(--espacio-12) var(--espacio-4);
+  text-align: center;
+  background-color: var(--color-fondo);
+}
+
+.testimonios__subtitulo {
+  display: block;
+  font-size: var(--texto-base);
+  font-weight: var(--fuente-peso-semibold);
+  color: var(--color-primario);
+  margin-bottom: var(--espacio-4);
+}
+
+.testimonios__titulo {
+  font-size: var(--texto-3xl);
+  font-weight: var(--fuente-peso-bold);
+  color: var(--color-texto);
+  margin-bottom: var(--espacio-10);
+}
+
+/* Grid de testimonios */
+.testimonios__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espacio-6);
+  max-width: 60rem;
+  margin: 0 auto;
+}
+
+/* Tarjeta de testimonio */
+.testimonio {
+  background-color: var(--color-blanco);
+  padding: var(--espacio-8);
+  border-radius: var(--radio-xl);
+  box-shadow: var(--sombra-md);
+  transition: transform var(--transicion-normal), box-shadow var(--transicion-normal);
+}
+
+.testimonio:hover {
+  transform: translateY(-0.3125rem);
+  box-shadow: var(--sombra-lg);
+}
+
+.testimonio__texto {
+  font-size: var(--texto-base);
+  color: var(--color-texto-secundario);
+  line-height: 1.8;
+  font-style: italic;
+  margin-bottom: var(--espacio-5);
+}
+
+.testimonio__estrellas {
+  font-size: var(--texto-xl);
+  color: #ffc107;
+  margin-bottom: var(--espacio-4);
+  letter-spacing: 0.125rem;
+}
+
+.testimonio__autor {
+  font-size: var(--texto-lg);
+  font-weight: var(--fuente-peso-semibold);
+  color: var(--color-texto);
+  margin-bottom: var(--espacio-1);
+}
+
+.testimonio__cargo {
+  font-size: var(--texto-sm);
+  color: var(--color-texto-claro);
+}
+
+/* =====================================================
+   ? RESPONSIVE - Tablet (768px+)
+   ===================================================== */
+
+@media (min-width: 48rem) {
+  .ofertas {
+    grid-template-columns: repeat(3, 1fr);
+    padding: var(--espacio-12) var(--espacio-4);
+  }
+  
+  .oferta {
+    flex-direction: column;
+    text-align: center;
+    padding: var(--espacio-8);
+  }
+  
+  .oferta__imagen {
+    margin-top: var(--espacio-4);
+  }
+  
+  .oferta__imagen img {
+    height: 6.25rem;
+  }
+  
+  .testimonios__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* =====================================================
+   ? RESPONSIVE - Desktop (992px+)
+   ===================================================== */
+
+@media (min-width: 62rem) {
+  .ofertas {
+    gap: var(--espacio-6);
+  }
+  
+  .oferta {
+    flex-direction: row;
+    text-align: left;
+  }
+  
+  .oferta__imagen {
+    margin-top: 0;
+    margin-left: var(--espacio-4);
+  }
+  
+  .oferta__imagen img {
+    height: 7.5rem;
+  }
+  
+  .testimonio {
+    padding: var(--espacio-10);
+  }
+}
+
+/* =====================================================
+   ? RESPONSIVE - Móvil pequeño
+   ===================================================== */
+
+@media (max-width: 30rem) {
+  .oferta {
+    flex-direction: column;
+    text-align: center;
+    padding: var(--espacio-5);
+  }
+  
+  .oferta__imagen {
+    margin-top: var(--espacio-4);
+  }
+  
+  .testimonio {
+    padding: var(--espacio-5);
+  }
+  
+  .testimonios__titulo {
+    font-size: var(--texto-2xl);
+  }
+}
